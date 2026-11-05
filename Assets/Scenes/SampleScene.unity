@@ -129,7 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 127451768}
   - component: {fileID: 127451767}
-  - component: {fileID: 127451766}
+  - component: {fileID: 127451769}
   m_Layer: 0
   m_Name: Circle
   m_TagString: Untagged
@@ -137,18 +137,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &127451766
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 127451765}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d05ba531b91a4a42a1c7ff98dd581b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GetMousePosition
 --- !u!212 &127451767
 SpriteRenderer:
   serializedVersion: 2
@@ -223,6 +211,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &127451769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127451765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6331c87d1c5f1e749ac065c5a557da8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: tech.eyeware.beam-eye-tracker.Runtime::Eyeware.BeamEyeTracker.Unity.AutoStartBeamEyeTrackerBehaviour
+  startBeamEyeTrackerOnStart: 1
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
