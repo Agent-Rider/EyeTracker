@@ -1,0 +1,4 @@
+﻿<Solution>
+  <Project Path="tech.eyeware.beam-eye-tracker.Runtime.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+</Solution>
