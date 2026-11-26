@@ -22,9 +22,11 @@ namespace Eyeware.BeamEyeTracker.Unity
                 return;
             }
 
+            //Debug.Log(betInputDevice);
+
             Vector2 gazeOnViewport = betInputDevice.viewportGazePosition.ReadValue();
 
-            Camera camera = GetComponentInParent<Camera>();
+            Camera camera = Camera.main;
             if (camera == null)
             {
                 return;
@@ -34,6 +36,7 @@ namespace Eyeware.BeamEyeTracker.Unity
             gazeOnViewport.x = Mathf.Clamp01(gazeOnViewport.x);
             gazeOnViewport.y = Mathf.Clamp01(gazeOnViewport.y);
 
+            /*
             // Convert screen (pixel) coordinates to world space
             Vector3 screenPosition = new Vector3(
                 gazeOnViewport.x * Screen.width,
@@ -41,10 +44,30 @@ namespace Eyeware.BeamEyeTracker.Unity
                 camera.nearClipPlane
             );
             Vector3 worldPosition = camera.ScreenToWorldPoint(screenPosition);
+             Debug.Log(worldPosition);
+            */
+
+            Vector2 screenPosition = new Vector2(
+                gazeOnViewport.x, //* Screen.width,
+                gazeOnViewport.y //* Screen.height                
+            );
+
+            Vector2 worldPosition = camera.WorldToScreenPoint( screenPosition );
+
+            //if (worldPosition != null)
+            //{
+            //    Debug.Log("world position set");
+            //}
+            //else{
+            //    Debug.Log("AAA");
+            //}
+
 
             // Use the converted worldPosition, but keep the original z position of the targetObject
-            Vector3 newPosition = new Vector3(worldPosition.x, worldPosition.y, worldPosition.z);
+            //Vector3 newPosition = new Vector3(worldPosition.x, worldPosition.y, worldPosition.z);
+            Vector2 newPosition = new Vector2(worldPosition.x, worldPosition.y);
             gameObject.transform.position = newPosition;
+
         }
     }
 }
