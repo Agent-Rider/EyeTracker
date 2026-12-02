@@ -22,7 +22,7 @@ namespace Eyeware.BeamEyeTracker.Unity
                 return;
             }
 
-            //Debug.Log(betInputDevice);
+            Debug.Log(betInputDevice);
 
             Vector2 gazeOnViewport = betInputDevice.viewportGazePosition.ReadValue();
 
@@ -48,19 +48,20 @@ namespace Eyeware.BeamEyeTracker.Unity
             */
 
             Vector2 screenPosition = new Vector2(
-                gazeOnViewport.x, //* Screen.width,
-                gazeOnViewport.y //* Screen.height                
+                gazeOnViewport.x * Screen.width,
+                gazeOnViewport.y * Screen.height                
             );
 
             Vector2 worldPosition = camera.WorldToScreenPoint( screenPosition );
 
-            //if (worldPosition != null)
-            //{
-            //    Debug.Log("world position set");
-            //}
-            //else{
-            //    Debug.Log("AAA");
-            //}
+            if (worldPosition != null)
+            {
+                Debug.Log(worldPosition);
+            }
+            else
+            {
+                Debug.Log("AAA");
+            }
 
 
             // Use the converted worldPosition, but keep the original z position of the targetObject
