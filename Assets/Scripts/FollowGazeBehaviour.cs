@@ -15,6 +15,10 @@ namespace Eyeware.BeamEyeTracker.Unity
     /// </summary>
     public class FollowGazeBehaviour : BeamEyeTrackerMonoBehaviour
     {
+        private void Start()
+        {
+            
+        }
         void Update()
         {
             if (betInputDevice == null)
@@ -22,7 +26,7 @@ namespace Eyeware.BeamEyeTracker.Unity
                 return;
             }
 
-            Debug.Log(betInputDevice);
+            //Debug.Log(betInputDevice);
 
             Vector2 gazeOnViewport = betInputDevice.viewportGazePosition.ReadValue();
 
@@ -31,10 +35,20 @@ namespace Eyeware.BeamEyeTracker.Unity
             {
                 return;
             }
+            //Debug.Log(camera);
 
             // Clamp gaze position to viewport bounds (0-1)
             gazeOnViewport.x = Mathf.Clamp01(gazeOnViewport.x);
             gazeOnViewport.y = Mathf.Clamp01(gazeOnViewport.y);
+
+            if (gazeOnViewport != null)
+            {
+                Debug.Log(gazeOnViewport);
+            }
+            else
+            {
+                Debug.Log("AAAAA");
+            }
 
             /*
             // Convert screen (pixel) coordinates to world space
@@ -52,15 +66,17 @@ namespace Eyeware.BeamEyeTracker.Unity
                 gazeOnViewport.y * Screen.height                
             );
 
+            
+
             Vector2 worldPosition = camera.WorldToScreenPoint( screenPosition );
 
             if (worldPosition != null)
             {
-                Debug.Log(worldPosition);
+                //Debug.Log(worldPosition);
             }
             else
             {
-                Debug.Log("AAA");
+                //Debug.Log("AAA");
             }
 
 

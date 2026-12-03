@@ -608,6 +608,7 @@ GameObject:
   - component: {fileID: 2047388898}
   - component: {fileID: 2047388901}
   - component: {fileID: 2047388900}
+  - component: {fileID: 2047388902}
   m_Layer: 0
   m_Name: Circle
   m_TagString: Untagged
@@ -696,7 +697,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2047388897}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c38265e60e27af746b445e847354cbb7, type: 3}
   m_Name: 
@@ -714,6 +715,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: tech.eyeware.beam-eye-tracker.Runtime::Eyeware.BeamEyeTracker.Unity.AutoStartBeamEyeTrackerBehaviour
   startBeamEyeTrackerOnStart: 1
+--- !u!114 &2047388902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2047388897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65e064972b62c4345a66f9af0f9c0e32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Circle
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
